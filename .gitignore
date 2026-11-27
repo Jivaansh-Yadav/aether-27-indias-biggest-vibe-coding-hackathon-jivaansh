@@ -1,0 +1,9 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local servers / tooling
+.env
+*.log
+
+# Nothing in this repo is generated at build time, so a clean checkout is the site.
