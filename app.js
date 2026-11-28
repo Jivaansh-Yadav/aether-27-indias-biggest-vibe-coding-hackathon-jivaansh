@@ -1,14 +1,10 @@
-import { HandTracker } from "./src/tracker.js?v=112";
-import { Overlay } from "./src/overlay.js?v=112";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=112";
-import {
-  describe as describeSign,
-  photoFor,
-  ANGLES as SIGN_ANGLES,
-} from "./src/signnotes.js?v=112";
-import { palmSize } from "./src/normalize.js?v=112";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=112";
-import * as speech from "./src/speech.js?v=112";
+import { HandTracker } from "./src/tracker.js?v=113";
+import { Overlay } from "./src/overlay.js?v=113";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=113";
+import { describe as describeSign, photoFor } from "./src/signnotes.js?v=113";
+import { palmSize } from "./src/normalize.js?v=113";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=113";
+import * as speech from "./src/speech.js?v=113";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -797,35 +793,21 @@ function renderLadder(node, candidates) {
 
 /* ----------------------------------------------------------------- signs */
 
-// One live model in the rail, one big model in the library. Both are the same
-// view class; Three.js itself is only fetched once one of them is needed.
-const ANGLE_KEY = "hts.angle.v1";
-
 const sign = {
   letter: "A",
   live: false,
   word: "",
-  angle: loadAngle(),
   seen: { label: null, since: 0 },
   timer: 0,
 };
-
-function loadAngle() {
-  try {
-    const saved = localStorage.getItem(ANGLE_KEY);
-    return SIGN_ANGLES.includes(saved) ? saved : "front";
-  } catch (_e) {
-    return "front";
-  }
-}
 
 /**
  * Swap a photo without flashing: the old hand stays up until the new file has
  * decoded, which matters when spelling a word one letter at a time.
  */
-function paintPhoto(node, letter, angle) {
+function paintPhoto(node, letter) {
   if (!node) return;
-  const src = photoFor(letter, angle);
+  const src = photoFor(letter);
   if (node.getAttribute("src") === src) return;
   const settle = () => {
     node.src = src;
@@ -845,29 +827,14 @@ function warmPhotos(letter) {
   [1, 2, 25].forEach((step) => {
     const img = new Image();
     img.decoding = "async";
-    img.src = photoFor(LETTERS[(at + step) % 26], sign.angle);
+    img.src = photoFor(LETTERS[(at + step) % 26]);
   });
 }
 
 function paintSignPhotos() {
-  paintPhoto(el.signPhoto, sign.letter, sign.angle);
-  paintPhoto(el.signPhotoMini, sign.letter, sign.angle);
+  paintPhoto(el.signPhoto, sign.letter);
+  paintPhoto(el.signPhotoMini, sign.letter);
   warmPhotos(sign.letter);
-  $$(".sign-angle").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.angle === sign.angle ? "true" : "false");
-  });
-}
-
-function setAngle(angle) {
-  if (!SIGN_ANGLES.includes(angle) || angle === sign.angle) return;
-  sign.angle = angle;
-  try {
-    localStorage.setItem(ANGLE_KEY, angle);
-  } catch (_e) {
-    /* private mode: keep it for this visit only */
-  }
-  paintSignPhotos();
-  paintQuizPhotos();
 }
 
 function signStatusText() {
@@ -977,10 +944,6 @@ function noteLiveLetter(label) {
 }
 
 function buildAngleSwitch() {
-  $$(".sign-angle").forEach((btn) => {
-    btn.addEventListener("click", () => setAngle(btn.dataset.angle));
-    btn.setAttribute("aria-pressed", btn.dataset.angle === sign.angle ? "true" : "false");
-  });
 }
 
 function buildSignGrid() {
@@ -1094,16 +1057,15 @@ function optionsFor(letter) {
   return shuffle([letter, ...picks]);
 }
 
-/** The quiz shows whatever angle the reader is studying in. */
 function paintQuizPhotos() {
   const letter = quiz.order[quiz.index];
   if (!letter) return;
   if (currentMode() === "sign") {
-    paintPhoto(el.quizPhoto, letter, sign.angle);
+    paintPhoto(el.quizPhoto, letter);
     return;
   }
   el.quizHandOptions?.querySelectorAll(".quiz-option").forEach((btn) => {
-    paintPhoto(btn.querySelector("img"), btn.dataset.letter, sign.angle);
+    paintPhoto(btn.querySelector("img"), btn.dataset.letter);
   });
 }
 
@@ -1190,7 +1152,7 @@ function renderQuizQuestion() {
   quiz.question.options = options;
 
   if (mode === "sign") {
-    paintPhoto(el.quizPhoto, letter, sign.angle);
+    paintPhoto(el.quizPhoto, letter);
     el.quizLetterOptions?.querySelectorAll(".quiz-option").forEach((btn, i) => {
       const value = options[i];
       btn.dataset.letter = value;
@@ -1209,7 +1171,7 @@ function renderQuizQuestion() {
       btn.setAttribute("aria-label", t("quiz.option", { letter: value }));
       const tag = btn.querySelector(".quiz-option-tag");
       if (tag) tag.textContent = value;
-      paintPhoto(btn.querySelector("img"), value, sign.angle);
+      paintPhoto(btn.querySelector("img"), value);
     });
   }
   updateQuizStats();

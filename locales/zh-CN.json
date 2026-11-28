@@ -141,10 +141,7 @@
       "across": "横过掌心",
       "out": "向外张开",
       "between": "夹在指间"
-    },
-    "angleFront": "正面",
-    "angleTilt": "斜侧",
-    "angleTop": "俯视"
+    }
   },
   "about": {
     "kicker": "范围",

@@ -39,7 +39,7 @@ descriptions of each handshape, and a two-direction quiz.
 | | |
 |---|---|
 | **Live translate** | Webcam → letter → word, with a confidence ladder and a hold ring on the detected hand |
-| **Sign library** | All 26 letters, each with a studio photograph, three framing angles, and a per-finger description |
+| **Sign library** | All 26 letters, each with one studio photograph and a per-finger description |
 | **Quiz** | Ten questions, `sign → letter`, `letter → sign`, or mixed; score, streak, and a persisted best |
 | **Caption** | Auto-speak, manual speak, space, backspace, clear, and a "tidy words" pass that turns `HELO` into `HELLO` |
 | **Tuning** | Hold time, certainty gate, voice, rate — with defaults that suit most hands |
@@ -102,7 +102,7 @@ src/
   signnotes.js        photo lookup + per-letter finger descriptions
   overlay.js          canvas overlay: landmarks, hold ring, glow
   speech.js           speechSynthesis wrapper with voice selection
-assets/letters/web/   78 WebP photographs: 26 letters × 3 angles (~18 KB each)
+assets/letters/web/   26 WebP photographs, one per letter (~18 KB each)
 models/               hand_landmarker.task (7.5 MB)
 vendor/mediapipe/     the WASM runtime, vendored so the app can be fully offline
 ```
@@ -154,7 +154,7 @@ If a voice list is empty, the system has no installed TTS voices; the caption st
 - The model, the WASM runtime and every image are served from this site.
 - Frames are drawn to a canvas in this tab and never leave it. There is no fetch of video, landmarks
   or audio, and no analytics.
-- Nothing is persisted except local preferences (tuning, language, chosen angle) in `localStorage`.
+- Nothing is persisted except local preferences (tuning, language) in `localStorage`.
 
 ## Accessibility
 

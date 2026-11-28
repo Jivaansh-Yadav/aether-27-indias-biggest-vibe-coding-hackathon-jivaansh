@@ -141,10 +141,7 @@
       "across": "across palm",
       "out": "out to the side",
       "between": "between fingers"
-    },
-    "angleFront": "Front",
-    "angleTilt": "Three-quarter",
-    "angleTop": "From above"
+    }
   },
   "about": {
     "kicker": "scope",

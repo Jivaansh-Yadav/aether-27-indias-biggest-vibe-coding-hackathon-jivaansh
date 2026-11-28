@@ -141,10 +141,7 @@
       "across": "손바닥 가로질러",
       "out": "바깥으로",
       "between": "손가락 사이"
-    },
-    "angleFront": "정면",
-    "angleTilt": "비스듬히",
-    "angleTop": "위에서"
+    }
   },
   "about": {
     "kicker": "범위",

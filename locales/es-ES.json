@@ -141,10 +141,7 @@
       "across": "sobre la palma",
       "out": "hacia fuera",
       "between": "entre los dedos"
-    },
-    "angleFront": "Frontal",
-    "angleTilt": "Tres cuartos",
-    "angleTop": "Desde arriba"
+    }
   },
   "about": {
     "kicker": "alcance",

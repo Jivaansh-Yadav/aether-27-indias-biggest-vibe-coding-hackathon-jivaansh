@@ -9,7 +9,6 @@
 
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export const FINGER_KEYS = ["thumb", "index", "middle", "ring", "pinky"];
-export const ANGLES = ["front", "tilt", "top"];
 
 // thumb, index, middle, ring, pinky — the vocabulary the UI translates
 const STATES = {
@@ -44,11 +43,10 @@ const STATES = {
 const MOVES = new Set(["J", "Z"]);
 const TWINS = { I: ["J"], J: ["I"] };
 
-/** Photo for a letter at a given angle; unknown input falls back to A / front. */
-export function photoFor(letter, angle = "front") {
-  const a = ANGLES.includes(angle) ? angle : "front";
+/** The one studio photo for a letter; unknown input falls back to A. */
+export function photoFor(letter) {
   const l = LETTERS.includes(letter) ? letter : "A";
-  return `assets/letters/web/${a}/${l}.webp`;
+  return `assets/letters/web/${l}.webp`;
 }
 
 /** Everything the UI needs to narrate a letter. */

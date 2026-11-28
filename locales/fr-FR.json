@@ -141,10 +141,7 @@
       "across": "sur la paume",
       "out": "vers l’extérieur",
       "between": "entre les doigts"
-    },
-    "angleFront": "Face",
-    "angleTilt": "Trois-quarts",
-    "angleTop": "De dessus"
+    }
   },
   "about": {
     "kicker": "portée",

@@ -9,7 +9,7 @@
  * working as the hand moves across the frame.
  */
 
-import { d2, palmSize, PALM_MCPS } from "./normalize.js?v=112";
+import { d2, palmSize, PALM_MCPS } from "./normalize.js?v=113";
 
 const FINGERS = [
   [5, 6, 7, 8], // index

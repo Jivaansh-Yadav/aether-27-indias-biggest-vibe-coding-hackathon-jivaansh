@@ -141,10 +141,7 @@
       "across": "手のひらを横切る",
       "out": "外へ開く",
       "between": "指の間"
-    },
-    "angleFront": "正面",
-    "angleTilt": "斜め",
-    "angleTop": "上から"
+    }
   },
   "about": {
     "kicker": "範囲",
