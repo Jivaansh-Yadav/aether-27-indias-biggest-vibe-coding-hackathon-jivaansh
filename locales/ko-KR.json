@@ -16,7 +16,7 @@
   },
   "language": {
     "label": "언어",
-    "system": "시스템 기본값"
+    "system": "자동"
   },
   "status": {
     "live": "실행 중",

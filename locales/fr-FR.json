@@ -16,7 +16,7 @@
   },
   "language": {
     "label": "Langue",
-    "system": "Langue du système"
+    "system": "Auto"
   },
   "status": {
     "live": "en direct",

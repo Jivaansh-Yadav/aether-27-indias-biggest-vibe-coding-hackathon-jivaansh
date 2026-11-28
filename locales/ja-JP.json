@@ -16,7 +16,7 @@
   },
   "language": {
     "label": "言語",
-    "system": "システムの既定"
+    "system": "自動"
   },
   "status": {
     "live": "実行中",

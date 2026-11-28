@@ -16,7 +16,7 @@
   },
   "language": {
     "label": "语言",
-    "system": "跟随系统"
+    "system": "自动"
   },
   "status": {
     "live": "实时",

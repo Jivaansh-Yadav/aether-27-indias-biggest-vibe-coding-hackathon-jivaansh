@@ -16,7 +16,7 @@
   },
   "language": {
     "label": "Idioma",
-    "system": "Predeterminado del sistema"
+    "system": "Automático"
   },
   "status": {
     "live": "en vivo",
