@@ -1,37 +1,27 @@
-import { HandTracker } from "./src/tracker.js?v=111";
-import { Overlay } from "./src/overlay.js?v=111";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=111";
+import { HandTracker } from "./src/tracker.js?v=112";
+import { Overlay } from "./src/overlay.js?v=112";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=112";
 import {
   describe as describeSign,
   photoFor,
   ANGLES as SIGN_ANGLES,
-} from "./src/signnotes.js?v=111";
-import { palmSize } from "./src/normalize.js?v=111";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=111";
-import * as speech from "./src/speech.js?v=111";
-import { poseLandmarks } from "./src/hand.js?v=111";
+} from "./src/signnotes.js?v=112";
+import { palmSize } from "./src/normalize.js?v=112";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=112";
+import * as speech from "./src/speech.js?v=112";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 const t = (key, params) => (window.appI18n ? window.appI18n.t(key, params) : key);
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-// pose, then a short gap where the hand leaves frame — that gap is what re-arms
-// the repeat lock, exactly as it would in front of a real camera.
-const DEMO_WORD = "FOLLOW";
-// Letters are held, then briefly released, so the demo exercises the same hold
-// timer and repeat lock a real hand goes through.
-const DEMO_STEPS = [...DEMO_WORD].flatMap((letter) => [
-  { pose: letter, ms: 1120 },
-  { pose: null, ms: 480 },
-]);
 const RECORD_FRAMES = 100;
 const WORD_FRAMES = 64;
 const SETTINGS_KEY = "hts.settings.v1";
 
 const state = {
   view: "translate",
-  input: "idle", // idle | camera | demo
+  input: "idle", // idle | loading | camera
   facing: "user", // user | environment
   cameraCount: 0,
   flipping: false,
@@ -44,9 +34,6 @@ const state = {
   lastSpoken: "",
   speakTimer: 0,
   fps: 0,
-  demoFrame: 0,
-  demoCycle: -1,
-  rafId: 0,
   busy: false,
   settings: {
     holdMs: 520,
@@ -157,7 +144,6 @@ function cacheElements() {
   el.seenConf = $("#seenConf");
   el.ladder = $("#ladder");
   el.railLadder = $("#railLadder");
-  el.deviceBadge = $("#deviceBadge");
   el.inputTag = $("#inputTag");
   el.fpsTag = $("#fpsTag");
   el.stageEmpty = $("#stageEmpty");
@@ -387,7 +373,6 @@ let camAttempt = 0;
 
 async function startCamera() {
   if (state.busy || state.input === "camera") return;
-  stopDemo();
   state.busy = true;
   // Every attempt gets a ticket, so a stop during the model load can cancel the
   // launch instead of reviving the stage seconds later.
@@ -583,8 +568,6 @@ function showCameraError(error) {
     openTab: framed,
   });
   setInput("idle");
-  el.deviceBadge.dataset.state = "error";
-  el.deviceBadge.querySelector("span:last-child").textContent = t("status.error");
 }
 
 /** True when a parent frame's allow list keeps this page from the camera. */
@@ -627,90 +610,26 @@ function applyCard() {
 
 function setInput(mode) {
   state.input = mode;
-  const badge = el.deviceBadge;
-  const label = badge.querySelector("span:last-child");
   if (el.stopCamBtn) el.stopCamBtn.hidden = mode === "idle" || mode === "loading";
   if (el.flipCamBtn) el.flipCamBtn.hidden = mode !== "camera" || state.cameraCount < 2;
-  if (mode === "camera") {
-    badge.dataset.state = "live";
-    label.textContent = t("status.live");
-    el.inputTag.textContent = t("status.live");
-  } else if (mode === "demo") {
-    badge.dataset.state = "demo";
-    label.textContent = t("status.demo");
-    el.inputTag.textContent = t("status.demo");
-  } else if (mode === "loading") {
-    badge.dataset.state = "idle";
-    label.textContent = t("status.loading");
-    el.inputTag.textContent = t("status.loading");
-  } else {
-    badge.dataset.state = "idle";
-    label.textContent = t("status.onDevice");
-    el.inputTag.textContent = t("status.camOff");
-  }
+  if (mode === "camera") el.inputTag.textContent = t("status.live");
+  else if (mode === "loading") el.inputTag.textContent = t("status.loading");
+  else el.inputTag.textContent = t("status.camOff");
   if (mode === "idle" && sign.live) {
     sign.live = false;
     renderSignStatus();
   }
 }
 
-/** Back to the start card from either live input, camera or synthetic. */
+/** Back to the start card from the running camera. */
 function stopInput() {
   camAttempt++;
-  if (state.input === "demo") cancelAnimationFrame(state.rafId);
-  else tracker.stop();
+  tracker.stop();
   el.overlay.clear();
   el.stage.classList.remove("is-live");
   state.busy = false;
   setInput("idle");
   showCard(CARD_START);
-}
-
-/* ------------------------------------------------------------ demo input */
-
-let demoStart = 0;
-
-function startDemo() {
-  if (state.input === "camera") stopInput();
-  state.demoFrame = 0;
-  state.demoCycle = -1;
-  demoStart = performance.now();
-  el.stageEmpty.hidden = true;
-  el.stage.classList.remove("is-live");
-  setInput("demo");
-  maybeShowStartHint();
-  el.overlay.resize();
-  cancelAnimationFrame(state.rafId);
-  const loop = (now) => {
-    if (state.input !== "demo") return;
-    const total = DEMO_STEPS.reduce((sum, step) => sum + step.ms, 0);
-    const cycle = Math.floor((now - demoStart) / total);
-    if (cycle !== state.demoCycle) {
-      if (state.demoCycle >= 0) clearCaption();
-      state.demoCycle = cycle;
-    }
-    let cursor = (now - demoStart) % total;
-    let pose = null;
-    for (const step of DEMO_STEPS) {
-      if (cursor < step.ms) {
-        pose = step.pose;
-        break;
-      }
-      cursor -= step.ms;
-    }
-    const landmarks = pose
-      ? [poseLandmarks(pose, { scale: 0.44, cy: 0.56, wobble: now / 620 })]
-      : [];
-    handleFrame({ landmarks, handedness: [{ categoryName: "Right" }], fps: 30, ts: now });
-    state.rafId = requestAnimationFrame(loop);
-  };
-  state.rafId = requestAnimationFrame(loop);
-}
-
-function stopDemo() {
-  if (state.input !== "demo") return;
-  cancelAnimationFrame(state.rafId);
-  setInput("idle");
 }
 
 /* --------------------------------------------------------------- reading */
@@ -1526,7 +1445,6 @@ function bindUI() {
   });
 
   $("#startCamBtn").addEventListener("click", startCamera);
-  $("#demoBtn").addEventListener("click", startDemo);
   $("#openTabBtn").addEventListener("click", () => {
     window.open(window.location.href, "_blank", "noopener");
   });
@@ -1605,7 +1523,7 @@ function renderAll() {
   }
   renderCaption();
   renderHud(state.reading, { committed: null, progress: 0 });
-  setInput(state.input === "camera" ? "camera" : state.input === "demo" ? "demo" : "idle");
+  setInput(state.input);
 }
 
 let toastTimer = 0;

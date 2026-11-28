@@ -39,7 +39,6 @@ descriptions of each handshape, and a two-direction quiz.
 | | |
 |---|---|
 | **Live translate** | Webcam → letter → word, with a confidence ladder and a hold ring on the detected hand |
-| **Synthetic hand** | A demo mode that animates a hand without a camera, for checking the pipeline on any device |
 | **Sign library** | All 26 letters, each with a studio photograph, three framing angles, and a per-finger description |
 | **Quiz** | Ten questions, `sign → letter`, `letter → sign`, or mixed; score, streak, and a persisted best |
 | **Caption** | Auto-speak, manual speak, space, backspace, clear, and a "tidy words" pass that turns `HELO` into `HELLO` |
@@ -94,7 +93,7 @@ index.html            one page, four views: translate, signs, quiz, about
 app.js                state, camera lifecycle, view routing, quiz, i18n wiring
 styles.css            design tokens + layout, single stylesheet, no framework
 i18n.js               tiny dictionary loader (nested JSON, {{placeholders}})
-locales/*.json        168 keys × 8 languages, kept in parity
+locales/*.json        164 keys × 8 languages, kept in parity
 src/
   tracker.js          MediaPipe HandLandmarker wrapper (lazy, pre-warmed)
   normalize.js        palm-scaled landmark helpers
@@ -102,7 +101,6 @@ src/
   smoothing.js        commit timer, vote window, "tidy words" heuristic
   signnotes.js        photo lookup + per-letter finger descriptions
   overlay.js          canvas overlay: landmarks, hold ring, glow
-  hand.js             synthetic hand poses for demo mode
   speech.js           speechSynthesis wrapper with voice selection
 assets/letters/web/   78 WebP photographs: 26 letters × 3 angles (~18 KB each)
 models/               hand_landmarker.task (7.5 MB)
@@ -125,7 +123,8 @@ python3 -m http.server 3000
 Camera access requires a secure context: `localhost` counts, a LAN IP does not. To test from a phone,
 tunnel it over HTTPS or serve it from any static host.
 
-Click **Use a synthetic hand** if you have no camera — the rest of the app works the same.
+The camera is the only input — there is no recorded-clip or animated-hand fallback, so what the
+recogniser sees is always a real hand. On a machine without a webcam the stage says so and stops there.
 
 ## Deploy
 
