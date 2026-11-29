@@ -44,6 +44,7 @@ descriptions of each handshape, and a two-direction quiz.
 | **Caption** | Auto-speak, manual speak, space, backspace, clear, and a "tidy words" pass that turns `HELO` into `HELLO` |
 | **Tuning** | Hold time, certainty gate, voice, rate — with defaults that suit most hands |
 | **Eight languages** | English, German, Spanish, French, Japanese, Korean, Portuguese, Chinese |
+| **Light & dark** | Follows the system theme on a first visit, then remembers the choice you make with the toggle beside the language picker |
 | **On-device** | No network calls after the first load; nothing about your hands leaves the tab |
 
 ### Screens
@@ -51,6 +52,11 @@ descriptions of each handshape, and a two-direction quiz.
 | Sign library | Quiz |
 | --- | --- |
 | ![The sign library, showing the letter W](docs/library.png) | ![The quiz after a wrong answer](docs/quiz.png) |
+
+Same sheet after dark: the photographs are transparent cut-outs, so the hands keep their real
+colour instead of turning into negatives.
+
+![The sign library in dark mode](docs/dark.png)
 
 ---
 
@@ -102,7 +108,7 @@ src/
   signnotes.js        photo lookup + per-letter finger descriptions
   overlay.js          canvas overlay: landmarks, hold ring, glow
   speech.js           speechSynthesis wrapper with voice selection
-assets/letters/web/   26 WebP photographs, one per letter (~18 KB each)
+assets/letters/web/   26 WebP photographs with alpha, one per letter (~21 KB each)
 models/               hand_landmarker.task (7.5 MB)
 vendor/mediapipe/     the WASM runtime, vendored so the app can be fully offline
 ```
@@ -154,14 +160,14 @@ If a voice list is empty, the system has no installed TTS voices; the caption st
 - The model, the WASM runtime and every image are served from this site.
 - Frames are drawn to a canvas in this tab and never leave it. There is no fetch of video, landmarks
   or audio, and no analytics.
-- Nothing is persisted except local preferences (tuning, language) in `localStorage`.
+- Nothing is persisted except local preferences (tuning, language, light/dark) in `localStorage`.
 
 ## Accessibility
 
 Tabs are real buttons with `aria-selected`; the sheet traps nothing and closes on `Escape`; the
-caption is a live region; every control has a visible focus ring; motion respects
-`prefers-reduced-motion`. Recognition is a visual mode — the sign library and quiz are the
-non-camera path into the same content.
+caption is a live region; every control has a visible focus ring; the theme toggle is a real button
+with `aria-pressed`; motion respects `prefers-reduced-motion`. Recognition is a visual mode — the
+sign library and quiz are the non-camera path into the same content.
 
 ---
 
@@ -173,7 +179,7 @@ silhouette from a single camera (M/N/T, U/V/R) and are the usual source of misse
 approximation and described as motion in the library.
 
 The photographs are AI-generated studio renders made for this project — no real person was
-photographed, and the same hand is not the same across all 78 frames.
+photographed, and the same hand is not the same across all 26 frames.
 
 ## Credits
 

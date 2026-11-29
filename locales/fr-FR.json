@@ -195,5 +195,9 @@
     "resultKicker": "manche terminée",
     "resultLine": "{{total}} questions · meilleure série {{best}}",
     "playAgain": "Rejouer"
+  },
+  "theme": {
+    "toDark": "Passer au mode sombre",
+    "toLight": "Passer au mode clair"
   }
 }

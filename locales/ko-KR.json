@@ -195,5 +195,9 @@
     "resultKicker": "라운드 종료",
     "resultLine": "총 {{total}}문제 · 최고 연속 {{best}}",
     "playAgain": "다시 하기"
+  },
+  "theme": {
+    "toDark": "다크 모드로 전환",
+    "toLight": "라이트 모드로 전환"
   }
 }

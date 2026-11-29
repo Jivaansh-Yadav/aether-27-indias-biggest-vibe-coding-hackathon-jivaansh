@@ -195,5 +195,9 @@
     "resultKicker": "Runde beendet",
     "resultLine": "{{total}} Fragen · beste Serie {{best}}",
     "playAgain": "Nochmal spielen"
+  },
+  "theme": {
+    "toDark": "Zum dunklen Modus wechseln",
+    "toLight": "Zum hellen Modus wechseln"
   }
 }

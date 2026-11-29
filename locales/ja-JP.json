@@ -195,5 +195,9 @@
     "resultKicker": "ラウンド終了",
     "resultLine": "全{{total}}問 · 最高連続 {{best}}",
     "playAgain": "もう一度"
+  },
+  "theme": {
+    "toDark": "ダークモードに切り替える",
+    "toLight": "ライトモードに切り替える"
   }
 }

@@ -195,5 +195,9 @@
     "resultKicker": "rodada concluída",
     "resultLine": "{{total}} perguntas · melhor sequência {{best}}",
     "playAgain": "Jogar de novo"
+  },
+  "theme": {
+    "toDark": "Mudar para o modo escuro",
+    "toLight": "Mudar para o modo claro"
   }
 }

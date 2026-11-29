@@ -195,5 +195,9 @@
     "resultKicker": "round complete",
     "resultLine": "{{total}} questions · best streak {{best}}",
     "playAgain": "Play again"
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   }
 }

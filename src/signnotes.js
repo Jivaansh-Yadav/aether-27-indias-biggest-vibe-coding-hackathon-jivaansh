@@ -46,7 +46,9 @@ const TWINS = { I: ["J"], J: ["I"] };
 /** The one studio photo for a letter; unknown input falls back to A. */
 export function photoFor(letter) {
   const l = LETTERS.includes(letter) ? letter : "A";
-  return `assets/letters/web/${l}.webp`;
+  // v=2: the photographs became transparent cut-outs, so every cache must
+  // refetch them or a returning visitor keeps the white-background copies.
+  return `assets/letters/web/${l}.webp?v=2`;
 }
 
 /** Everything the UI needs to narrate a letter. */

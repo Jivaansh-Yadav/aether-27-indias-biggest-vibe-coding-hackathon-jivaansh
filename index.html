@@ -3,7 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="theme-color" id="themeColor" content="#f7f8fc" />
+    <script>
+      // Resolve the theme before the first paint: the stylesheet and the page
+      // background must already be dark, or a dark-mode visitor sees a white flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("hts.theme");
+          var dark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <title data-i18n="meta.title">hands that speak — sign to speech, on-device</title>
     <meta
       name="description"
@@ -18,7 +34,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=114" />
+    <link rel="stylesheet" href="./styles.css?v=123" />
 </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -56,6 +72,34 @@
         </nav>
 
         <div class="topbar-right">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-pressed="false"
+            data-i18n-aria-label="theme.toDark"
+            data-i18n-title="theme.toDark"
+          >
+            <span class="theme-icon theme-icon--sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.6" />
+                <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1" />
+                  <path d="M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" />
+                </g>
+              </svg>
+            </span>
+            <span class="theme-icon theme-icon--moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6 8.7 8.7 0 1 0 20.4 14.6Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
           <label class="lang-select">
             <span class="sr-only" data-i18n="language.label">Language</span>
             <select data-i18n-locale-select>
@@ -505,7 +549,7 @@
       </div>
     </section>
 
-    <script src="./i18n.js?v=114" defer></script>
-    <script type="module" src="./app.js?v=114"></script>
+    <script src="./i18n.js?v=123" defer></script>
+    <script type="module" src="./app.js?v=123"></script>
   </body>
 </html>

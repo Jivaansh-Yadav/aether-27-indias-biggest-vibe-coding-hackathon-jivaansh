@@ -195,5 +195,9 @@
     "resultKicker": "ronda completada",
     "resultLine": "{{total}} preguntas · mejor racha {{best}}",
     "playAgain": "Jugar otra vez"
+  },
+  "theme": {
+    "toDark": "Cambiar al modo oscuro",
+    "toLight": "Cambiar al modo claro"
   }
 }

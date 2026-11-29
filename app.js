@@ -1,10 +1,10 @@
-import { HandTracker } from "./src/tracker.js?v=114";
-import { Overlay } from "./src/overlay.js?v=114";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=114";
-import { describe as describeSign, photoFor } from "./src/signnotes.js?v=114";
-import { palmSize } from "./src/normalize.js?v=114";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=114";
-import * as speech from "./src/speech.js?v=114";
+import { HandTracker } from "./src/tracker.js?v=123";
+import { Overlay } from "./src/overlay.js?v=123";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=123";
+import { describe as describeSign, photoFor } from "./src/signnotes.js?v=123";
+import { palmSize } from "./src/normalize.js?v=123";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=123";
+import * as speech from "./src/speech.js?v=123";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -50,6 +50,7 @@ async function boot() {
   // Handlers first: the empty card is already painted in HTML, so a click in
   // the first second must still open the camera.
   bindUI();
+  initTheme();
   // Then give the dictionaries a moment so the card can be re-resolved from
   // its keys instead of showing raw strings.
   await Promise.race([
@@ -57,7 +58,6 @@ async function boot() {
     new Promise((resolve) => setTimeout(resolve, 2500)),
   ]);
   buildSignGrid();
-  buildAngleSwitch();
   moveTabPill({ instant: true });
   document.fonts?.ready.then(() => moveTabPill({ instant: true }));
   renderSignLetter();
@@ -80,6 +80,7 @@ async function boot() {
   // inside background tabs and iframes.
   window.addEventListener("app:localechange", () => {
     syncMeta();
+    syncThemeUI();
     renderAll();
     renderQuiz();
     if (el.sheet && !el.sheet.hidden) applySheetTitle(state.view);
@@ -205,6 +206,68 @@ function cacheElements() {
   el.tabs = $$(".tab");
   el.tabsBar = $(".tabs");
   el.tabPill = $(".tab-pill");
+  el.themeToggle = $("#themeToggle");
+  el.themeColor = $("#themeColor");
+}
+
+/* ------------------------------------------------------------------ theme */
+
+const THEME_KEY = "hts.theme";
+const DARK_QUERY = window.matchMedia("(prefers-color-scheme: dark)");
+
+/**
+ * The theme is already on <html> by the time this runs (the head script sets it
+ * before first paint). All that is left is the button, the address-bar colour,
+ * and following the OS while the visitor has not chosen a side.
+ */
+function initTheme() {
+  el.themeToggle?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next, true);
+  });
+  const onSystemChange = () => {
+    if (readThemeChoice()) return;
+    applyTheme(DARK_QUERY.matches ? "dark" : "light");
+  };
+  if (DARK_QUERY.addEventListener) DARK_QUERY.addEventListener("change", onSystemChange);
+  else DARK_QUERY.addListener(onSystemChange);
+  syncThemeUI();
+}
+
+function readThemeChoice() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (_error) {
+    return null;
+  }
+}
+
+function setTheme(theme, persist) {
+  applyTheme(theme);
+  if (!persist) return;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (_error) {
+    /* The page still switches; it just forgets on reload. */
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  syncThemeUI();
+}
+
+function syncThemeUI() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  if (el.themeColor) el.themeColor.setAttribute("content", dark ? "#080d18" : "#f7f8fc");
+  if (!el.themeToggle) return;
+  el.themeToggle.setAttribute("aria-pressed", String(dark));
+  const key = dark ? "theme.toLight" : "theme.toDark";
+  const label = t(key);
+  el.themeToggle.setAttribute("aria-label", label);
+  el.themeToggle.setAttribute("title", label);
+  el.themeToggle.dataset.i18nAriaLabel = key;
+  el.themeToggle.dataset.i18nTitle = key;
 }
 
 /* --------------------------------------------------------------- settings */
@@ -941,9 +1004,6 @@ function noteLiveLetter(label) {
   if (now - sign.seen.since < 420) return;
   if (sign.letter === label && sign.live) return;
   setSignLetter(label, "live");
-}
-
-function buildAngleSwitch() {
 }
 
 function buildSignGrid() {

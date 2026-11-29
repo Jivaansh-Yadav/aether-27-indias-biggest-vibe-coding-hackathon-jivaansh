@@ -195,5 +195,9 @@
     "resultKicker": "本轮结束",
     "resultLine": "共 {{total}} 题 · 最长连对 {{best}}",
     "playAgain": "再来一轮"
+  },
+  "theme": {
+    "toDark": "切换到深色模式",
+    "toLight": "切换到浅色模式"
   }
 }

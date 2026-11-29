@@ -92,6 +92,7 @@
   /* ---------- semantic ---------- */
   --bg: var(--slate-50);
   --surface: var(--white);
+  --surface-veil: rgba(255, 255, 255, 0.92);
   --surface-muted: var(--slate-100);
   --surface-inset: var(--slate-25);
   --line: var(--slate-200);
@@ -130,6 +131,215 @@
   --safe-left: env(safe-area-inset-left, 0px);
 
   color-scheme: light;
+}
+
+/* ======================================================== theme: dark ==== */
+
+/* Only the semantic layer is re-pointed. The primitives stay where they are so
+   the brand gradient, the camera stage and the hand photographs keep working. */
+:root[data-theme="dark"] {
+  --bg: #080d18;
+  --surface: #111a2b;
+  --surface-veil: rgba(17, 26, 43, 0.92);
+  --surface-muted: #172034;
+  --surface-inset: #0c1320;
+  --line: #232f47;
+  --line-strong: #31405c;
+
+  --text-strong: #f2f5fc;
+  --text-body: #b6c0d4;
+  --text-muted: #8d99b2;
+  --text-faint: #6d7993;
+
+  --brand: #8b93f8;
+  --brand-hover: #a5b4fc;
+  --brand-soft: rgba(99, 102, 241, 0.16);
+  --accent: #ff8b78;
+  --accent-soft: rgba(255, 111, 89, 0.14);
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.13);
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.13);
+  --danger: #f87171;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 24px -18px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 30px 70px -34px rgba(0, 0, 0, 0.85);
+  --shadow-brand: 0 10px 22px -12px rgba(79, 70, 229, 0.5);
+  --ring: 0 0 0 4px rgba(139, 147, 248, 0.26);
+  --ring-danger: 0 0 0 4px rgba(248, 113, 113, 0.22);
+
+  color-scheme: dark;
+}
+
+/* The photographs are transparent cut-outs, so they keep real skin on a dark
+   page. The tile just becomes a pool of light for the hand to stand in. */
+:root[data-theme="dark"] .sign-stage-mini,
+:root[data-theme="dark"] .sign-hero,
+:root[data-theme="dark"] .quiz-option--hand {
+  background: radial-gradient(120% 90% at 50% 8%, #1c2740 0%, #141d30 60%, #0e1524 100%);
+}
+
+:root[data-theme="dark"] .quiz-result {
+  background: radial-gradient(120% 90% at 50% 0%, #182238 0%, #121a2b 70%, #0e1524 100%);
+}
+
+:root[data-theme="dark"] .quiz-option.is-correct {
+  border-color: var(--success);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.16);
+  background: var(--success-soft);
+}
+
+:root[data-theme="dark"] .quiz-option.is-wrong {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.14);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+:root[data-theme="dark"] .quiz-option--hand.is-correct {
+  background: radial-gradient(120% 90% at 50% 8%, #16302a 0%, #12241f 62%, #0e1a17 100%);
+}
+
+:root[data-theme="dark"] .quiz-feedback[data-state="right"] {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: var(--success-soft);
+}
+
+:root[data-theme="dark"] .quiz-feedback[data-state="wrong"] {
+  border-color: rgba(255, 139, 120, 0.4);
+  background: var(--accent-soft);
+}
+
+:root[data-theme="dark"] .btn--ghost:hover,
+:root[data-theme="dark"] .btn--icon:hover,
+:root[data-theme="dark"] .sheet-head .btn--icon:hover {
+  background: var(--surface-muted);
+  color: var(--text-strong);
+}
+
+:root[data-theme="dark"] .rail-card--set .rail-ico {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+:root[data-theme="dark"] .rail-card--quiet .rail-ico {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .ladder--rail .l-bar {
+  background: var(--line);
+}
+
+/* --brand brightens in dark so it can carry text; the filled button still needs
+   the saturated indigo underneath white type. */
+:root[data-theme="dark"] .btn--solid {
+  background: var(--indigo-600);
+}
+
+:root[data-theme="dark"] .btn--solid:hover {
+  background: var(--indigo-500);
+}
+
+:root[data-theme="dark"] .stage-empty[data-kind="error"] .empty-kicker {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .sign-hero-ghost {
+  color: rgba(139, 147, 248, 0.09);
+}
+
+:root[data-theme="dark"] .sign-finger-state[data-state="straight"],
+:root[data-theme="dark"] .sign-finger-state[data-state="out"] {
+  background: var(--success-soft);
+  color: #4ade9f;
+}
+
+:root[data-theme="dark"] .sign-finger-state[data-state="curled"],
+:root[data-theme="dark"] .sign-finger-state[data-state="across"] {
+  background: var(--brand-soft);
+  color: #a9b1fb;
+}
+
+:root[data-theme="dark"] .sign-finger-state[data-state="toThumb"] {
+  background: var(--warning-soft);
+  color: #f7c25a;
+}
+
+:root[data-theme="dark"] .field,
+:root[data-theme="dark"] .lang-select select {
+  border-color: var(--line);
+}
+
+/* ====================================================== theme toggle ===== */
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-body);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+/* A 34px control next to a 34px select; the pad widens the tap target to 44. */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  color: var(--text-strong);
+}
+
+.theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.theme-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 220ms ease, transform 320ms cubic-bezier(0.32, 0.72, 0.3, 1);
+}
+
+.theme-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-icon--moon {
+  opacity: 0;
+  transform: rotate(-55deg) scale(0.6);
+}
+
+:root[data-theme="dark"] .theme-icon--sun {
+  opacity: 0;
+  transform: rotate(55deg) scale(0.6);
+}
+
+:root[data-theme="dark"] .theme-icon--moon {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon,
+  .theme-toggle {
+    transition-duration: 1ms;
+  }
 }
 
 /* ============================================================ base ======= */
@@ -1611,7 +1821,7 @@ input[type="range"]::-moz-range-thumb {
   gap: var(--space-4);
   padding: 22px 20px 16px 24px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 82%, rgba(255, 255, 255, 0.92) 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 82%, var(--surface-veil) 100%);
 }
 
 .sheet-kicker {
@@ -1789,6 +1999,48 @@ input[type="range"]::-moz-range-thumb {
   .tab {
     flex: 1 1 0;
     padding: 0 8px;
+  }
+}
+
+/* Brand + theme + language share one row that is already full at phone width,
+   so the select gives up its elbow room before the row is allowed to wrap. */
+@media (max-width: 480px) {
+  .topbar {
+    gap: 6px;
+  }
+
+  .topbar-right {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .lang-select {
+    min-width: 0;
+  }
+
+  .lang-select select {
+    max-width: 112px;
+    padding: 0 24px 0 10px;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  .lang-select::after {
+    right: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text h1 {
+    font-size: 14px;
+  }
+
+  .lang-select select {
+    max-width: 96px;
   }
 }
 
@@ -1990,14 +2242,13 @@ input[type="range"]::-moz-range-thumb {
   overflow: hidden;
 }
 
-/* The photos are shot on paper white, so multiply drops the background into
-   whatever gradient sits behind it and keeps the soft contact shadow. */
+/* Cut-outs with a real alpha channel: the hand carries its own edge, so the
+   tile gradient shows through and nothing has to be blended away. */
 .sign-photo {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
   transition: opacity 0.18s ease;
   -webkit-user-select: none;
   user-select: none;
@@ -2548,7 +2799,6 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
   transition: opacity 0.18s ease;
   -webkit-user-drag: none;
 }
@@ -2737,4 +2987,16 @@ input[type="range"]::-moz-range-thumb {
   .quiz-result {
     animation: none;
   }
+}
+
+/* ============================================ dark mode: native controls == */
+
+/* The WebKit slider pseudo-element does not honour an earlier rule in the
+   cascade, so these live at the end of the sheet where they cannot be undone. */
+:root[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--line-strong);
+}
+
+:root[data-theme="dark"] input[type="range"]::-moz-range-track {
+  background: var(--line-strong);
 }
