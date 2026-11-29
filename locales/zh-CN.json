@@ -141,7 +141,14 @@
       "across": "横过掌心",
       "out": "向外张开",
       "between": "夹在指间"
-    }
+    },
+    "scopeLabel": "手语",
+    "scopeLetters": "字母",
+    "scopeNumbers": "数字",
+    "pickNumber": "选一个数字",
+    "sameAsLetter": "与字母 {{letter}} 手势相同。",
+    "liveOffNumber": "选一个数字。",
+    "kickerNumbers": "数字"
   },
   "about": {
     "kicker": "范围",
@@ -194,7 +201,14 @@
     "finish": "查看结果",
     "resultKicker": "本轮结束",
     "resultLine": "共 {{total}} 题 · 最长连对 {{best}}",
-    "playAgain": "再来一轮"
+    "playAgain": "再来一轮",
+    "poolLabel": "题目范围",
+    "ledeNumbers": "十道题，双向练习：看手形答数字，或看数字选手形。",
+    "askNumber": "这是哪个数字？",
+    "askSignNumber": "哪只手表示这个数字？",
+    "optionNumber": "数字 {{letter}}",
+    "modeSignNumber": "手势 → 数字",
+    "modeLetterNumber": "数字 → 手势"
   },
   "theme": {
     "toDark": "切换到深色模式",

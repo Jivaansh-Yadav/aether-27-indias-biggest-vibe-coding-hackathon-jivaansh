@@ -20,8 +20,8 @@ hand landmarker, a geometric classifier turns the 21 landmarks into an ASL lette
 decides when a letter is intentional rather than incidental. Committed letters build a caption that
 you can hear through the browser's speech synthesis.
 
-It is also a teaching tool: the full manual alphabet with reference photographs, plain-language
-descriptions of each handshape, and a two-direction quiz.
+It is also a teaching tool: the full manual alphabet and the ten ASL numbers, each with a reference
+photograph, a plain-language description of the handshape, and a two-direction quiz.
 
 ## What it is not
 
@@ -39,8 +39,8 @@ descriptions of each handshape, and a two-direction quiz.
 | | |
 |---|---|
 | **Live translate** | Webcam → letter → word, with a confidence ladder and a hold ring on the detected hand |
-| **Sign library** | All 26 letters, each with one studio photograph and a per-finger description |
-| **Quiz** | Ten questions, `sign → letter`, `letter → sign`, or mixed; score, streak, and a persisted best |
+| **Sign library** | All 26 letters and the ten numbers 0–9, each with one studio photograph and a per-finger description |
+| **Quiz** | Ten questions on letters or numbers, `sign → letter`, `letter → sign`, or mixed; score, streak, and a persisted best |
 | **Caption** | Auto-speak, manual speak, space, backspace, clear, and a "tidy words" pass that turns `HELO` into `HELLO` |
 | **Tuning** | Hold time, certainty gate, voice, rate — with defaults that suit most hands |
 | **Eight languages** | English, German, Spanish, French, Japanese, Korean, Portuguese, Chinese |
@@ -49,9 +49,13 @@ descriptions of each handshape, and a two-direction quiz.
 
 ### Screens
 
-| Sign library | Quiz |
+| Sign library — letters | Sign library — numbers |
 | --- | --- |
-| ![The sign library, showing the letter W](docs/library.png) | ![The quiz after a wrong answer](docs/quiz.png) |
+| ![The sign library, showing the letter W](docs/library.png) | ![The sign library showing the number 7](docs/numbers.png) |
+
+The quiz draws from whichever set you pick, and switches its wording with it.
+
+![The quiz after a wrong answer](docs/quiz.png)
 
 Same sheet after dark: the photographs are transparent cut-outs, so the hands keep their real
 colour instead of turning into negatives.
@@ -99,16 +103,17 @@ index.html            one page, four views: translate, signs, quiz, about
 app.js                state, camera lifecycle, view routing, quiz, i18n wiring
 styles.css            design tokens + layout, single stylesheet, no framework
 i18n.js               tiny dictionary loader (nested JSON, {{placeholders}})
-locales/*.json        164 keys × 8 languages, kept in parity
+locales/*.json        177 keys × 8 languages, kept in parity
 src/
   tracker.js          MediaPipe HandLandmarker wrapper (lazy, pre-warmed)
   normalize.js        palm-scaled landmark helpers
   letters.js          the geometric letter classifier
   smoothing.js        commit timer, vote window, "tidy words" heuristic
-  signnotes.js        photo lookup + per-letter finger descriptions
+  signnotes.js        photo lookup + per-finger descriptions for letters and numbers
   overlay.js          canvas overlay: landmarks, hold ring, glow
   speech.js           speechSynthesis wrapper with voice selection
 assets/letters/web/   26 WebP photographs with alpha, one per letter (~21 KB each)
+assets/numbers/web/   10 WebP photographs with alpha, one per digit (~28 KB each)
 models/               hand_landmarker.task (7.5 MB)
 vendor/mediapipe/     the WASM runtime, vendored so the app can be fully offline
 ```
@@ -180,6 +185,16 @@ approximation and described as motion in the library.
 
 The photographs are AI-generated studio renders made for this project — no real person was
 photographed, and the same hand is not the same across all 26 frames.
+
+## Notes on the numbers
+
+The number library is a reference and a quiz, not a recognition target: the live camera reads letters
+only. That is deliberate — `2`, `4` and `9` are the same handshape as `V`, `B` and `F`, so the
+classifier has no way to tell "finger-spelling four" from "the letter B", and `0` is `O`.
+
+So four of the ten digits are the letter photographs they share a handshape with, and the library
+says so in words ("Same handshape as the letter O") rather than pretending otherwise. `1`, `3`, `5`,
+`6`, `7` and `8` have handshapes of their own and were drawn for this set.
 
 ## Credits
 

@@ -141,7 +141,14 @@
       "across": "손바닥 가로질러",
       "out": "바깥으로",
       "between": "손가락 사이"
-    }
+    },
+    "scopeLabel": "수신호",
+    "scopeLetters": "글자",
+    "scopeNumbers": "숫자",
+    "pickNumber": "숫자 선택",
+    "sameAsLetter": "알파벳 {{letter}}와 같은 손 모양입니다.",
+    "liveOffNumber": "숫자를 선택하세요.",
+    "kickerNumbers": "숫자"
   },
   "about": {
     "kicker": "범위",
@@ -194,7 +201,14 @@
     "finish": "결과 보기",
     "resultKicker": "라운드 종료",
     "resultLine": "총 {{total}}문제 · 최고 연속 {{best}}",
-    "playAgain": "다시 하기"
+    "playAgain": "다시 하기",
+    "poolLabel": "문제 세트",
+    "ledeNumbers": "10문제, 양방향. 손 모양을 읽거나 숫자에 맞는 손을 고릅니다.",
+    "askNumber": "무슨 숫자일까요?",
+    "askSignNumber": "이 숫자의 손은?",
+    "optionNumber": "숫자 {{letter}}",
+    "modeSignNumber": "손 → 숫자",
+    "modeLetterNumber": "숫자 → 손"
   },
   "theme": {
     "toDark": "다크 모드로 전환",

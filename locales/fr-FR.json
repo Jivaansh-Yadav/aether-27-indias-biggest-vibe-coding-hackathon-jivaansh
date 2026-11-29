@@ -141,7 +141,14 @@
       "across": "sur la paume",
       "out": "vers l’extérieur",
       "between": "entre les doigts"
-    }
+    },
+    "scopeLabel": "Signes",
+    "scopeLetters": "Lettres",
+    "scopeNumbers": "Chiffres",
+    "pickNumber": "Choisir un chiffre",
+    "sameAsLetter": "Même forme de main que la lettre {{letter}}.",
+    "liveOffNumber": "Choisissez un chiffre.",
+    "kickerNumbers": "les chiffres"
   },
   "about": {
     "kicker": "portée",
@@ -194,7 +201,14 @@
     "finish": "Voir le résultat",
     "resultKicker": "manche terminée",
     "resultLine": "{{total}} questions · meilleure série {{best}}",
-    "playAgain": "Rejouer"
+    "playAgain": "Rejouer",
+    "poolLabel": "Série de questions",
+    "ledeNumbers": "Dix questions dans les deux sens : lisez la forme de la main, ou choisissez la main qui correspond au chiffre.",
+    "askNumber": "Quel chiffre est-ce ?",
+    "askSignNumber": "Quelle main montre ce chiffre ?",
+    "optionNumber": "Chiffre {{letter}}",
+    "modeSignNumber": "Main → chiffre",
+    "modeLetterNumber": "Chiffre → main"
   },
   "theme": {
     "toDark": "Passer au mode sombre",

@@ -1,10 +1,10 @@
-import { HandTracker } from "./src/tracker.js?v=123";
-import { Overlay } from "./src/overlay.js?v=123";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=123";
-import { describe as describeSign, photoFor } from "./src/signnotes.js?v=123";
-import { palmSize } from "./src/normalize.js?v=123";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=123";
-import * as speech from "./src/speech.js?v=123";
+import { HandTracker } from "./src/tracker.js?v=127";
+import { Overlay } from "./src/overlay.js?v=127";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=127";
+import { describe as describeSign, photoFor, DIGITS, isDigit } from "./src/signnotes.js?v=127";
+import { palmSize } from "./src/normalize.js?v=127";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=127";
+import * as speech from "./src/speech.js?v=127";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -58,6 +58,8 @@ async function boot() {
     new Promise((resolve) => setTimeout(resolve, 2500)),
   ]);
   buildSignGrid();
+  syncSignScopeUI();
+  syncQuizPoolUI();
   moveTabPill({ instant: true });
   document.fonts?.ready.then(() => moveTabPill({ instant: true }));
   renderSignLetter();
@@ -81,6 +83,8 @@ async function boot() {
   window.addEventListener("app:localechange", () => {
     syncMeta();
     syncThemeUI();
+    syncSignScopeUI();
+    syncQuizPoolUI();
     renderAll();
     renderQuiz();
     if (el.sheet && !el.sheet.hidden) applySheetTitle(state.view);
@@ -856,7 +860,10 @@ function renderLadder(node, candidates) {
 
 /* ----------------------------------------------------------------- signs */
 
+const POOLS = { letters: LETTERS, numbers: DIGITS };
+
 const sign = {
+  pool: "letters",
   letter: "A",
   live: false,
   word: "",
@@ -886,11 +893,13 @@ function paintPhoto(node, letter) {
 
 /** The next couple of letters, so typing a word never waits on the network. */
 function warmPhotos(letter) {
-  const at = LETTERS.indexOf(letter);
-  [1, 2, 25].forEach((step) => {
+  const items = poolItems(isDigit(letter) ? "numbers" : "letters");
+  const at = items.indexOf(letter);
+  if (at < 0) return;
+  [1, 2, 3].forEach((step) => {
     const img = new Image();
     img.decoding = "async";
-    img.src = photoFor(LETTERS[(at + step) % 26]);
+    img.src = photoFor(items[(at + step) % items.length]);
   });
 }
 
@@ -903,7 +912,7 @@ function paintSignPhotos() {
 function signStatusText() {
   if (sign.word) return t("signs.spelling", { word: sign.word });
   if (sign.live) return t("signs.liveOn", { letter: sign.letter });
-  return t("signs.liveOff");
+  return sign.pool === "numbers" ? t("signs.liveOffNumber") : t("signs.liveOff");
 }
 
 function renderSignLetter() {
@@ -941,6 +950,7 @@ function renderSignDetail() {
     )
     .join("");
   const extra = [];
+  if (info.digit && info.twin) extra.push(t("signs.sameAsLetter", { letter: info.twin }));
   if (info.motion) extra.push(t("signs.motion"));
   if (info.sameAs.length) extra.push(t("signs.sameShape", { letters: info.sameAs.join(", ") }));
   el.signExtra.hidden = extra.length === 0;
@@ -948,7 +958,14 @@ function renderSignDetail() {
 }
 
 function setSignLetter(letter, source = "pick") {
-  const next = LETTERS.includes(letter) ? letter : "A";
+  const wanted = String(letter ?? "");
+  const digit = isDigit(wanted);
+  const next = digit || LETTERS.includes(wanted) ? wanted : "A";
+  // The camera only knows letters and the word box only takes letters, so
+  // either one pulls the library back to the alphabet.
+  if ((source === "live" || source === "word" || !digit) && sign.pool === "numbers") {
+    setSignScope("letters", { keep: true });
+  }
   sign.letter = next;
   if (source === "live") {
     sign.live = true;
@@ -1006,16 +1023,61 @@ function noteLiveLetter(label) {
   setSignLetter(label, "live");
 }
 
+/** Letters or digits, everywhere the library shows them. */
+function syncSignScopeUI() {
+  $$("[data-sign-scope]").forEach((btn) => {
+    const on = btn.dataset.signScope === sign.pool;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-active", on);
+  });
+  if (el.signGrid) el.signGrid.dataset.pool = sign.pool;
+  applySheetTitle(state.view);
+  renderSignDetail();
+  const title = $(".sign-grid-title");
+  if (title) {
+    const key = sign.pool === "numbers" ? "signs.pickNumber" : "signs.pick";
+    title.dataset.i18n = key;
+    title.textContent = t(key);
+  }
+  const typeBlock = $(".sign-type");
+  if (typeBlock) typeBlock.hidden = sign.pool === "numbers";
+}
+
+function setSignScope(pool, { keep = false } = {}) {
+  const next = POOLS[pool] ? pool : "letters";
+  const changed = sign.pool !== next;
+  sign.pool = next;
+  if (changed) {
+    window.clearTimeout(sign.timer);
+    sign.live = false;
+    sign.word = "";
+    if (el.signWordInput && el.signWordInput.value) el.signWordInput.value = "";
+    if (el.signWordClear) el.signWordClear.hidden = true;
+  }
+  if (!poolItems(next).includes(sign.letter)) sign.letter = poolItems(next)[0];
+  syncSignScopeUI();
+  if (changed) {
+    buildSignGrid();
+    renderSignLetter();
+  }
+}
+
+function poolItems(pool = sign.pool) {
+  return POOLS[pool] || LETTERS;
+}
+
+/** Letters or digits — the library and the quiz share the same two pools. */
 function buildSignGrid() {
   if (!el.signGrid) return;
   el.signGrid.innerHTML = "";
-  for (const letter of LETTERS) {
+  for (const letter of poolItems()) {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "sign-chip";
     chip.dataset.letter = letter;
     chip.textContent = letter;
     chip.setAttribute("aria-pressed", letter === sign.letter ? "true" : "false");
+    chip.dataset.digit = isDigit(letter) ? "true" : "false";
     chip.addEventListener("click", () => {
       window.clearTimeout(sign.timer);
       if (el.signWordInput) el.signWordInput.value = "";
@@ -1023,6 +1085,7 @@ function buildSignGrid() {
     });
     el.signGrid.appendChild(chip);
   }
+  syncSignScopeUI();
 }
 
 /* ---------------------------------------------------------------- quiz */
@@ -1062,11 +1125,29 @@ const SIMILAR = {
   Z: ["G", "J", "X", "L"],
 };
 
+/**
+ * Digits that get mistaken for each other: the pinch shapes 6-9 read as a family,
+ * and 0/5/4 are the open-and-closed pair. Wrong answers come from here first.
+ */
+const DIGIT_SIMILAR = {
+  0: ["6", "9", "8", "5"],
+  1: ["9", "7", "2", "4"],
+  2: ["3", "5", "1", "8"],
+  3: ["2", "5", "8", "7"],
+  4: ["5", "1", "9", "3"],
+  5: ["4", "3", "2", "6"],
+  6: ["7", "8", "9", "0"],
+  7: ["6", "8", "9", "1"],
+  8: ["7", "6", "9", "3"],
+  9: ["0", "6", "8", "1"],
+};
+
 const QUIZ_LENGTH = 10;
 const QUIZ_KEY = "hts.quiz.v1";
 
 const quiz = {
   mode: "sign",
+  pool: "letters",
   order: [],
   index: 0,
   score: 0,
@@ -1109,12 +1190,50 @@ function shuffle(list) {
   return out;
 }
 
-/** Four letters, one right answer, three that look like it. */
-function optionsFor(letter) {
-  const pool = shuffle(SIMILAR[letter] || []).filter((l) => l !== letter);
-  const rest = shuffle(LETTERS.filter((l) => l !== letter && !pool.includes(l)));
-  const picks = pool.concat(rest).slice(0, 3);
-  return shuffle([letter, ...picks]);
+/** Four answers, one right, three that look like it. */
+function optionsFor(label) {
+  const items = poolItems(quiz.pool);
+  const near = isDigit(label) ? DIGIT_SIMILAR[label] || [] : SIMILAR[label] || [];
+  const like = shuffle(near.filter((l) => l !== label && items.includes(l)));
+  const rest = shuffle(items.filter((l) => l !== label && !like.includes(l)));
+  const picks = like.concat(rest).slice(0, 3);
+  return shuffle([label, ...picks]);
+}
+
+function syncQuizPoolUI() {
+  $$("[data-quiz-pool]").forEach((btn) => {
+    const on = btn.dataset.quizPool === quiz.pool;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-active", on);
+  });
+
+  const numbers = quiz.pool === "numbers";
+  const modeKeys = {
+    sign: numbers ? "quiz.modeSignNumber" : "quiz.modeSign",
+    letter: numbers ? "quiz.modeLetterNumber" : "quiz.modeLetter",
+  };
+  $$(".quiz-mode").forEach((btn) => {
+    const key = modeKeys[btn.dataset.mode];
+    if (!key) return;
+    const span = btn.querySelector("span");
+    if (!span) return;
+    span.dataset.i18n = key;
+    span.textContent = t(key);
+  });
+  const lede = $(".quiz-lede");
+  if (lede) {
+    const key = quiz.pool === "numbers" ? "quiz.ledeNumbers" : "quiz.lede";
+    lede.dataset.i18n = key;
+    lede.textContent = t(key);
+  }
+}
+
+function setQuizPool(pool) {
+  const next = POOLS[pool] ? pool : "letters";
+  if (quiz.pool === next) return syncQuizPoolUI();
+  quiz.pool = next;
+  syncQuizPoolUI();
+  if (quiz.built) startRound();
 }
 
 function paintQuizPhotos() {
@@ -1134,6 +1253,9 @@ function buildQuiz() {
   quiz.built = true;
 
   el.quizModes = $$(".quiz-mode");
+  el.quizAskSign = $("#quizAskSign");
+  el.quizAskSignLetter = $("#quizAskSignLetter");
+  syncQuizPoolUI();
   el.quizModes.forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.classList.contains("is-active")) return;
@@ -1179,7 +1301,7 @@ function buildQuiz() {
 }
 
 function startRound() {
-  quiz.order = shuffle(LETTERS).slice(0, QUIZ_LENGTH);
+  quiz.order = shuffle(poolItems(quiz.pool)).slice(0, QUIZ_LENGTH);
   quiz.index = 0;
   quiz.score = 0;
   quiz.streak = 0;
@@ -1208,6 +1330,19 @@ function renderQuizQuestion() {
   if (el.quizStageSign) el.quizStageSign.hidden = mode !== "sign";
   if (el.quizStageLetter) el.quizStageLetter.hidden = mode !== "letter";
 
+  const digit = isDigit(letter);
+  if (el.quizAskSign) {
+    const key = digit ? "quiz.askNumber" : "quiz.askLetter";
+    el.quizAskSign.dataset.i18n = key;
+    el.quizAskSign.textContent = t(key);
+  }
+  if (el.quizAskSignLetter) {
+    const key = digit ? "quiz.askSignNumber" : "quiz.askSign";
+    el.quizAskSignLetter.dataset.i18n = key;
+    el.quizAskSignLetter.textContent = t(key);
+  }
+  const optionKey = digit ? "quiz.optionNumber" : "quiz.option";
+
   const options = optionsFor(letter);
   quiz.question.options = options;
 
@@ -1219,7 +1354,8 @@ function renderQuizQuestion() {
       btn.textContent = value;
       btn.disabled = false;
       btn.className = "quiz-option quiz-option--letter";
-      btn.setAttribute("aria-label", t("quiz.option", { letter: value }));
+      btn.dataset.digit = isDigit(value) ? "true" : "false";
+      btn.setAttribute("aria-label", t(optionKey, { letter: value }));
     });
   } else {
     if (el.quizAskLetter) el.quizAskLetter.textContent = letter;
@@ -1228,7 +1364,7 @@ function renderQuizQuestion() {
       btn.dataset.letter = value;
       btn.disabled = false;
       btn.className = "quiz-option quiz-option--hand";
-      btn.setAttribute("aria-label", t("quiz.option", { letter: value }));
+      btn.setAttribute("aria-label", t(optionKey, { letter: value }));
       const tag = btn.querySelector(".quiz-option-tag");
       if (tag) tag.textContent = value;
       paintPhoto(btn.querySelector("img"), value);
@@ -1374,7 +1510,9 @@ const SHEET_TITLES = {
 
 /** The sheet header belongs to whichever panel is showing, so it re-labels too. */
 function applySheetTitle(view) {
-  const [kicker, title] = SHEET_TITLES[view] || SHEET_TITLES.signs;
+  const base = SHEET_TITLES[view] || SHEET_TITLES.signs;
+  const [kicker, title] =
+    view === "signs" && sign.pool === "numbers" ? ["signs.kickerNumbers", base[1]] : base;
   el.sheetKicker.textContent = t(kicker);
   el.sheetTitle.textContent = t(title);
 }
@@ -1460,6 +1598,12 @@ function bindUI() {
     }
     spellWord("");
   });
+  $$("[data-sign-scope]").forEach((btn) =>
+    btn.addEventListener("click", () => setSignScope(btn.dataset.signScope))
+  );
+  $$("[data-quiz-pool]").forEach((btn) =>
+    btn.addEventListener("click", () => setQuizPool(btn.dataset.quizPool))
+  );
   $("#sheetClose").addEventListener("click", () => setView("translate"));
   el.scrim.addEventListener("click", () => setView("translate"));
   document.addEventListener("keydown", (event) => {

@@ -141,7 +141,14 @@
       "across": "über die Handfläche",
       "out": "nach außen",
       "between": "zwischen den Fingern"
-    }
+    },
+    "scopeLabel": "Zeichen",
+    "scopeLetters": "Buchstaben",
+    "scopeNumbers": "Zahlen",
+    "pickNumber": "Zahl wählen",
+    "sameAsLetter": "Gleiche Handform wie der Buchstabe {{letter}}.",
+    "liveOffNumber": "Zahl wählen.",
+    "kickerNumbers": "die Zahlen"
   },
   "about": {
     "kicker": "Umfang",
@@ -194,7 +201,14 @@
     "finish": "Ergebnis ansehen",
     "resultKicker": "Runde beendet",
     "resultLine": "{{total}} Fragen · beste Serie {{best}}",
-    "playAgain": "Nochmal spielen"
+    "playAgain": "Nochmal spielen",
+    "poolLabel": "Fragen-Set",
+    "ledeNumbers": "Zehn Fragen in beide Richtungen: Handform lesen oder die passende Hand zur Zahl wählen.",
+    "askNumber": "Welche Zahl ist das?",
+    "askSignNumber": "Welche Hand zeigt diese Zahl?",
+    "optionNumber": "Zahl {{letter}}",
+    "modeSignNumber": "Hand → Zahl",
+    "modeLetterNumber": "Zahl → Hand"
   },
   "theme": {
     "toDark": "Zum dunklen Modus wechseln",

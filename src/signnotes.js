@@ -8,6 +8,7 @@
  */
 
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+export const DIGITS = "0123456789".split("");
 export const FINGER_KEYS = ["thumb", "index", "middle", "ring", "pinky"];
 
 // thumb, index, middle, ring, pinky — the vocabulary the UI translates
@@ -43,22 +44,61 @@ const STATES = {
 const MOVES = new Set(["J", "Z"]);
 const TWINS = { I: ["J"], J: ["I"] };
 
-/** The one studio photo for a letter; unknown input falls back to A. */
-export function photoFor(letter) {
-  const l = LETTERS.includes(letter) ? letter : "A";
+// The digits, described the same way. Four of them are the alphabet's own
+// handshapes — 0 is O, 2 is V, 4 is B, 9 is F — so the detail panel points that
+// out instead of pretending they are new shapes.
+const NUMBER_STATES = {
+  0: "curved toThumb toThumb toThumb toThumb",
+  1: "between straight curled curled curled",
+  2: "across straight straight curled curled",
+  3: "out straight straight curled curled",
+  4: "across straight straight straight straight",
+  5: "out straight straight straight straight",
+  6: "curved straight straight straight toThumb",
+  7: "curved straight straight toThumb straight",
+  8: "curved straight toThumb straight straight",
+  9: "curved toThumb straight straight straight",
+};
+
+const NUMBER_TWIN = { 0: "O", 2: "V", 4: "B", 9: "F" };
+
+export const isDigit = (label) => DIGITS.includes(String(label));
+
+/** The one studio photo for a letter or digit; unknown input falls back to A. */
+export function photoFor(label) {
+  const key = String(label ?? "");
+  if (isDigit(key)) {
+    // v=1: the digits are one cut-out set, so they version on their own.
+    return `assets/numbers/web/${key}.webp?v=2`;
+  }
+  const l = LETTERS.includes(key) ? key : "A";
   // v=2: the photographs became transparent cut-outs, so every cache must
   // refetch them or a returning visitor keeps the white-background copies.
   return `assets/letters/web/${l}.webp?v=2`;
 }
 
-/** Everything the UI needs to narrate a letter. */
-export function describe(letter) {
-  const key = String(letter || "").toUpperCase();
-  const states = (STATES[key] || STATES.A).split(" ");
+/** Everything the UI needs to narrate a letter or a digit. */
+export function describe(label) {
+  const key = String(label ?? "");
+  if (isDigit(key)) {
+    const states = NUMBER_STATES[key].split(" ");
+    return {
+      letter: key,
+      digit: true,
+      fingers: FINGER_KEYS.map((name, i) => ({ key: name, state: states[i] })),
+      motion: false,
+      sameAs: [],
+      twin: NUMBER_TWIN[key] || null,
+    };
+  }
+  const upper = key.toUpperCase();
+  const states = (STATES[upper] || STATES.A).split(" ");
   return {
-    letter: key,
+    letter: upper,
+    digit: false,
     fingers: FINGER_KEYS.map((name, i) => ({ key: name, state: states[i] })),
-    motion: MOVES.has(key),
-    sameAs: TWINS[key] || [],
+    motion: MOVES.has(upper),
+    sameAs: TWINS[upper] || [],
+    twin: null,
   };
 }

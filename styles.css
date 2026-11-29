@@ -2521,6 +2521,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .sign-grid-title {
+  margin-top: 20px;
   margin-bottom: 8px;
   font-size: 10px;
   font-weight: 700;
@@ -2650,6 +2651,52 @@ input[type="range"]::-moz-range-thumb {
   background: var(--surface);
   color: var(--brand);
   box-shadow: var(--shadow-xs);
+}
+
+/* Letters / numbers — the same track as the quiz modes, two columns. */
+.scope-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+.scope-switch--quiz {
+  margin-bottom: 8px;
+}
+
+.scope-btn {
+  height: 34px;
+  border: 0;
+  border-radius: calc(var(--r-md) - 4px);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.scope-btn:hover {
+  color: var(--text-strong);
+}
+
+.scope-btn.is-active {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-xs);
+}
+
+.sign-type[hidden] {
+  display: none;
+}
+
+.sign-grid[data-pool="numbers"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .quiz-bar {

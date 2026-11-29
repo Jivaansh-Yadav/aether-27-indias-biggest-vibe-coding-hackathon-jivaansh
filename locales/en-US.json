@@ -141,7 +141,14 @@
       "across": "across palm",
       "out": "out to the side",
       "between": "between fingers"
-    }
+    },
+    "scopeLabel": "Signs",
+    "scopeLetters": "Letters",
+    "scopeNumbers": "Numbers",
+    "pickNumber": "Pick a number",
+    "sameAsLetter": "Same handshape as the letter {{letter}}.",
+    "liveOffNumber": "Pick a number.",
+    "kickerNumbers": "the numbers"
   },
   "about": {
     "kicker": "scope",
@@ -194,7 +201,14 @@
     "finish": "See result",
     "resultKicker": "round complete",
     "resultLine": "{{total}} questions · best streak {{best}}",
-    "playAgain": "Play again"
+    "playAgain": "Play again",
+    "poolLabel": "Question set",
+    "ledeNumbers": "Ten questions, both directions: read the handshape, or pick the hand that matches the number.",
+    "askNumber": "Which number is this?",
+    "askSignNumber": "Which hand signs this number?",
+    "optionNumber": "Number {{letter}}",
+    "modeSignNumber": "Sign → number",
+    "modeLetterNumber": "Number → sign"
   },
   "theme": {
     "toDark": "Switch to dark mode",

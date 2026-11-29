@@ -141,7 +141,14 @@
       "across": "sobre a palma",
       "out": "para fora",
       "between": "entre os dedos"
-    }
+    },
+    "scopeLabel": "Sinais",
+    "scopeLetters": "Letras",
+    "scopeNumbers": "Números",
+    "pickNumber": "Escolha um número",
+    "sameAsLetter": "Mesma forma de mão que a letra {{letter}}.",
+    "liveOffNumber": "Escolha um número.",
+    "kickerNumbers": "os números"
   },
   "about": {
     "kicker": "alcance",
@@ -194,7 +201,14 @@
     "finish": "Ver resultado",
     "resultKicker": "rodada concluída",
     "resultLine": "{{total}} perguntas · melhor sequência {{best}}",
-    "playAgain": "Jogar de novo"
+    "playAgain": "Jogar de novo",
+    "poolLabel": "Conjunto de perguntas",
+    "ledeNumbers": "Dez perguntas nos dois sentidos: leia a forma da mão ou escolha a mão que corresponde ao número.",
+    "askNumber": "Que número é este?",
+    "askSignNumber": "Qual mão representa este número?",
+    "optionNumber": "Número {{letter}}",
+    "modeSignNumber": "Mão → número",
+    "modeLetterNumber": "Número → mão"
   },
   "theme": {
     "toDark": "Mudar para o modo escuro",

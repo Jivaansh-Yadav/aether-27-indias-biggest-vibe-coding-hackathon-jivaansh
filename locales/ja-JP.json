@@ -141,7 +141,14 @@
       "across": "手のひらを横切る",
       "out": "外へ開く",
       "between": "指の間"
-    }
+    },
+    "scopeLabel": "サイン",
+    "scopeLetters": "文字",
+    "scopeNumbers": "数字",
+    "pickNumber": "数字を選ぶ",
+    "sameAsLetter": "アルファベットの {{letter}} と同じ手の形です。",
+    "liveOffNumber": "数字を選んでください。",
+    "kickerNumbers": "数字"
   },
   "about": {
     "kicker": "範囲",
@@ -194,7 +201,14 @@
     "finish": "結果を見る",
     "resultKicker": "ラウンド終了",
     "resultLine": "全{{total}}問 · 最高連続 {{best}}",
-    "playAgain": "もう一度"
+    "playAgain": "もう一度",
+    "poolLabel": "出題セット",
+    "ledeNumbers": "10問、両方向。手の形を読むか、数字に合う手を選びます。",
+    "askNumber": "この数字は？",
+    "askSignNumber": "この数字の手は？",
+    "optionNumber": "数字 {{letter}}",
+    "modeSignNumber": "手 → 数字",
+    "modeLetterNumber": "数字 → 手"
   },
   "theme": {
     "toDark": "ダークモードに切り替える",
