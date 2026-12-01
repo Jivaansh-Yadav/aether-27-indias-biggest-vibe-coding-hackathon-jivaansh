@@ -4,7 +4,7 @@
 webcam, it becomes a letter; letters become a word; the word is read out. No account, no upload, no
 server, no build step.
 
-[![Live app](https://img.shields.io/badge/live-app-4f46e5)](https://Jivaansh-Yadav.github.io/handsthatspeak/)
+[![Live app](https://img.shields.io/badge/live-app-4f46e5)](https://jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/)
 ![No build step](https://img.shields.io/badge/build-none-10b981)
 ![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-10b981)
 ![Offline](https://img.shields.io/badge/after%20first%20load-offline-0f766e)
@@ -47,7 +47,7 @@ contributing, the roadmap and the Aether '27 submission.
 
 ## Try it
 
-Open **[jivaansh-yadav.github.io/handsthatspeak](https://Jivaansh-Yadav.github.io/handsthatspeak/)**, press
+Open **[jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/)**, press
 **Start camera**, allow the browser prompt, and hold a letter in view. Thirty seconds is enough:
 
 1. Hold **A** (fist, thumb alongside) until the ring closes — an `A` appears in the caption.

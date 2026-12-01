@@ -5,7 +5,7 @@
 **Category:** Accessibility / applied computer vision
 **Department:** Computer Science and Engineering
 **Repository:** [Jivaansh-Yadav/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://github.com/Jivaansh-Yadav/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh)
-**Live:** [jivaansh-yadav.github.io/handsthatspeak](https://Jivaansh-Yadav.github.io/handsthatspeak/)
+**Live:** [jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/)
 
 ## Problem statement
 
