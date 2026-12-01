@@ -1,0 +1,1 @@
+_hands that speak_ — MIT licensed · runs entirely on-device · [source](https://github.com/HackIndiaXYZ/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh) · [live app](https://Jivaansh-Yadav.github.io/handsthatspeak/)

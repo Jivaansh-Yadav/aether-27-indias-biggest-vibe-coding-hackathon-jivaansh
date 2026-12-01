@@ -1,10 +1,10 @@
-import { HandTracker } from "./src/tracker.js?v=127";
-import { Overlay } from "./src/overlay.js?v=127";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=127";
-import { describe as describeSign, photoFor, DIGITS, isDigit } from "./src/signnotes.js?v=127";
-import { palmSize } from "./src/normalize.js?v=127";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=127";
-import * as speech from "./src/speech.js?v=127";
+import { HandTracker } from "./src/tracker.js?v=128";
+import { Overlay } from "./src/overlay.js?v=128";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=128";
+import { describe as describeSign, photoFor, DIGITS, isDigit } from "./src/signnotes.js?v=128";
+import { palmSize } from "./src/normalize.js?v=128";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=128";
+import * as speech from "./src/speech.js?v=128";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
