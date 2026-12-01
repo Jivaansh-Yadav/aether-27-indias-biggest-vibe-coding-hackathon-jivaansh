@@ -7,15 +7,15 @@ here assumes you have already opened the app once.
 
 | If you want to… | Read |
 | --- | --- |
-| Open the app and spell your first word | [Getting started](Getting-Started) |
-| Understand how a handshape becomes a letter | [How recognition works](How-Recognition-Works) |
-| Stop accidental letters, fix a stubborn letter | [Tuning](Tuning) |
-| Know what the 26 letters and 10 numbers look like | [Sign library](Sign-Library) |
-| Practise, or run a class quiz | [Quiz](Quiz) |
-| Verify the privacy claim for yourself | [Privacy](Privacy) |
+| Open the app and spell your first word | [Getting started](Getting-Started.md) |
+| Understand how a handshape becomes a letter | [How recognition works](How-Recognition-Works.md) |
+| Stop accidental letters, fix a stubborn letter | [Tuning](Tuning.md) |
+| Know what the 26 letters and 10 numbers look like | [Sign library](Sign-Library.md) |
+| Practise, or run a class quiz | [Quiz](Quiz.md) |
+| Verify the privacy claim for yourself | [Privacy](Privacy.md) |
 | Deploy your own copy | [Getting started](Getting-Started#deploy) |
-| Debug a camera or voice problem | [Troubleshooting](Troubleshooting) |
-| Register or judge the project | [Aether '27 submission](Aether-27-Submission) |
+| Debug a camera or voice problem | [Troubleshooting](Troubleshooting.md) |
+| Register or judge the project | [Aether '27 submission](Aether-27-Submission.md) |
 
 ## The one-paragraph version
 

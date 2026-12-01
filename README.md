@@ -13,7 +13,9 @@ server, no build step.
 Built for **Aether '27 — India's Biggest Vibe Coding Hackathon** (HackIndia) by team **Quiet Signal**.
 
 Long-form documentation — how recognition works, tuning, the sign library, privacy, troubleshooting —
-lives in the [wiki](https://github.com/HackIndiaXYZ/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/wiki).
+lives in the [`wiki/`](wiki/Home.md) folder — twelve pages covering getting started, how recognition
+works, the sign library, the quiz, tuning, privacy, accessibility and languages, troubleshooting,
+contributing, the roadmap and the Aether '27 submission.
 
 ![hands that speak — translating a fingerspelled word](docs/hero.png)
 

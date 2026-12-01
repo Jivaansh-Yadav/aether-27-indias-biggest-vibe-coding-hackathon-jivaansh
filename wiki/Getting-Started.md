@@ -14,7 +14,7 @@ Press **Start camera**, allow the browser prompt, and hold a letter in view.
    repeat lock releases.
 3. Press **Speak**. The browser reads the caption back.
 
-If nothing commits after a few seconds, see [Tuning](Tuning) — the certainty gate is the usual
+If nothing commits after a few seconds, see [Tuning](Tuning.md) — the certainty gate is the usual
 culprit.
 
 ## Run it locally

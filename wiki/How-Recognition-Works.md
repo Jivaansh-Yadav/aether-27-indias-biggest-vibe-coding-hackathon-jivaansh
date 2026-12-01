@@ -87,4 +87,4 @@ be empty on a minimal Linux install.
 
 The live recogniser reads **letters only**. Digits are a reference library and a quiz, because `2`,
 `4`, `9` and `0` share handshapes with `V`, `B`, `F` and `O` — a single-camera classifier cannot tell
-"letter" from "digit" without being told which mode it is in. See [Sign library](Sign-Library).
+"letter" from "digit" without being told which mode it is in. See [Sign library](Sign-Library.md).

@@ -4,7 +4,7 @@
 **Team:** Quiet Signal
 **Category:** Accessibility / applied computer vision
 **Department:** Computer Science and Engineering
-**Repository:** [HackIndiaXYZ/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://github.com/HackIndiaXYZ/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh)
+**Repository:** [Jivaansh-Yadav/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://github.com/Jivaansh-Yadav/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh)
 **Live:** [jivaansh-yadav.github.io/handsthatspeak](https://Jivaansh-Yadav.github.io/handsthatspeak/)
 
 ## Problem statement
