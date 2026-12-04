@@ -4,18 +4,18 @@
 webcam, it becomes a letter; letters become a word; the word is read out. No account, no upload, no
 server, no build step.
 
-[![Live app](https://img.shields.io/badge/live-app-4f46e5)](https://jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/)
+[![Live app](https://img.shields.io/badge/live-app-4f46e5)](https://jivaansh-yadav.github.io/hands-that-speak/)
 ![No build step](https://img.shields.io/badge/build-none-10b981)
 ![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-10b981)
 ![Offline](https://img.shields.io/badge/after%20first%20load-offline-0f766e)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-Built for **Aether '27 — India's Biggest Vibe Coding Hackathon** (HackIndia) by team **Quiet Signal**.
+Live: **[jivaansh-yadav.github.io/hands-that-speak](https://jivaansh-yadav.github.io/hands-that-speak/)** — or run it locally, it needs no build.
 
 Long-form documentation — how recognition works, tuning, the sign library, privacy, troubleshooting —
-lives in the [`wiki/`](wiki/Home.md) folder — twelve pages covering getting started, how recognition
+lives in the [`wiki/`](wiki/Home.md) folder — eleven pages covering getting started, how recognition
 works, the sign library, the quiz, tuning, privacy, accessibility and languages, troubleshooting,
-contributing, the roadmap and the Aether '27 submission.
+contributing and the roadmap.
 
 ![hands that speak — translating a fingerspelled word](docs/hero.png)
 
@@ -47,7 +47,7 @@ contributing, the roadmap and the Aether '27 submission.
 
 ## Try it
 
-Open **[jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh](https://jivaansh-yadav.github.io/aether-27-indias-biggest-vibe-coding-hackathon-jivaansh/)**, press
+Open **[jivaansh-yadav.github.io/hands-that-speak](https://jivaansh-yadav.github.io/hands-that-speak/)**, press
 **Start camera**, allow the browser prompt, and hold a letter in view. Thirty seconds is enough:
 
 1. Hold **A** (fist, thumb alongside) until the ring closes — an `A` appears in the caption.

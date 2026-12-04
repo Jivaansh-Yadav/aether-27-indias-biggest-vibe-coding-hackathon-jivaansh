@@ -15,7 +15,6 @@ here assumes you have already opened the app once.
 | Verify the privacy claim for yourself | [Privacy](Privacy.md) |
 | Deploy your own copy | [Getting started](Getting-Started#deploy) |
 | Debug a camera or voice problem | [Troubleshooting](Troubleshooting.md) |
-| Register or judge the project | [Aether '27 submission](Aether-27-Submission.md) |
 
 ## The one-paragraph version
 

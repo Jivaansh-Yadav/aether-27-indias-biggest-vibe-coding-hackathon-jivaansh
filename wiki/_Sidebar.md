@@ -11,4 +11,3 @@
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing](Contributing.md)
 - [Roadmap](Roadmap.md)
-- [Aether '27 submission](Aether-27-Submission.md)
