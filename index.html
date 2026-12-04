@@ -20,15 +20,90 @@
         }
       })();
     </script>
-    <title data-i18n="meta.title">hands that speak — sign to speech, on-device</title>
+    <title data-i18n="meta.title">hands that speak — ASL fingerspelling to speech</title>
     <meta
       name="description"
       data-meta="description"
-      content="A browser-only fingerspelling translator: the webcam is tracked on-device, handshapes become letters, letters become words, and the caption is spoken aloud."
+      content="Hold an ASL handshape to your webcam and watch it become a letter, a word, then speech — all on-device. A–Z and 0–9, no uploads, free."
     />
+    <link rel="canonical" href="https://project-3a0e280a.eazo.dev/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="hands that speak" />
+    <meta name="apple-mobile-web-app-title" content="hands that speak" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph / social cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hands that speak" />
+    <meta property="og:url" content="https://project-3a0e280a.eazo.dev/" />
+    <meta
+      property="og:title"
+      data-meta="og:title"
+      content="hands that speak — ASL fingerspelling, spoken aloud"
+    />
+    <meta
+      property="og:description"
+      data-meta="og:description"
+      content="Sign a letter in front of your camera; it lands in the caption, then it is read aloud. On-device hand tracking, A–Z and 0–9, nothing uploaded."
+    />
+    <meta property="og:image" content="https://project-3a0e280a.eazo.dev/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="hands that speak share card: a hand signing the letter H over a dark camera panel with a HELLO caption and a speak button."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      data-meta="twitter:title"
+      content="hands that speak — ASL fingerspelling, spoken aloud"
+    />
+    <meta
+      name="twitter:description"
+      data-meta="twitter:description"
+      content="Sign a letter in front of your camera; it lands in the caption, then it is read aloud. On-device hand tracking, A–Z and 0–9, nothing uploaded."
+    />
+    <meta name="twitter:image" content="https://project-3a0e280a.eazo.dev/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="hands that speak share card: a hand signing the letter H with a HELLO caption and a speak button."
+    />
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=128" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=129" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "hands that speak",
+        "alternateName": "ASL fingerspelling to speech",
+        "url": "https://project-3a0e280a.eazo.dev/",
+        "description": "Translate ASL fingerspelling into speech in the browser. Hold an A–Z or 0–9 handshape to the webcam, build a caption, and hear it read aloud, with every frame processed on the device.",
+        "applicationCategory": "AccessibilityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and camera permission",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "ASL fingerspelling A–Z",
+          "Numbers 0–9",
+          "On-device hand tracking",
+          "Spoken caption playback",
+          "Sign library",
+          "Fingerspelling quiz",
+          "Eight interface languages"
+        ],
+        "screenshot": "https://project-3a0e280a.eazo.dev/og-cover.jpg",
+        "inLanguage": ["en", "es", "fr", "de", "pt", "ja", "ko", "zh"]
+      }
+    </script>
 </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -561,7 +636,7 @@
       </div>
     </section>
 
-    <script src="./i18n.js?v=128" defer></script>
-    <script type="module" src="./app.js?v=128"></script>
+    <script src="./i18n.js?v=129" defer></script>
+    <script type="module" src="./app.js?v=129"></script>
   </body>
 </html>

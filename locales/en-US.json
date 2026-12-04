@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "hands that speak — sign to speech, on-device",
-    "description": "Fingerspell ASL letters in front of your webcam and hear them spoken. Runs entirely in the browser: MediaPipe landmarks, a k-NN letter model you can teach yourself, and the Web Speech API."
+    "title": "hands that speak — ASL fingerspelling to speech",
+    "description": "Hold an ASL handshape to your webcam and watch it become a letter, a word, then speech — all on-device. A–Z and 0–9, no uploads, free."
   },
   "app": {
     "tagline": "Sign to speech, on-device"

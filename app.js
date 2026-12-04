@@ -1,10 +1,10 @@
-import { HandTracker } from "./src/tracker.js?v=128";
-import { Overlay } from "./src/overlay.js?v=128";
-import { classify, SPACE_GESTURE } from "./src/letters.js?v=128";
-import { describe as describeSign, photoFor, DIGITS, isDigit } from "./src/signnotes.js?v=128";
-import { palmSize } from "./src/normalize.js?v=128";
-import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=128";
-import * as speech from "./src/speech.js?v=128";
+import { HandTracker } from "./src/tracker.js?v=129";
+import { Overlay } from "./src/overlay.js?v=129";
+import { classify, SPACE_GESTURE } from "./src/letters.js?v=129";
+import { describe as describeSign, photoFor, DIGITS, isDigit } from "./src/signnotes.js?v=129";
+import { palmSize } from "./src/normalize.js?v=129";
+import { Committer, VoteWindow, tidy } from "./src/smoothing.js?v=129";
+import * as speech from "./src/speech.js?v=129";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -121,8 +121,22 @@ function prewarmTracker() {
 
 /** Static metadata that the i18n binding attributes cannot reach. */
 function syncMeta() {
-  const description = document.querySelector('meta[data-meta="description"]');
-  if (description) description.setAttribute("content", t("meta.description"));
+  const title = t("meta.title");
+  const description = t("meta.description");
+  const set = (selector, value) => {
+    if (!value || value === selector) return;
+    const node = document.querySelector(selector);
+    if (node) node.setAttribute("content", value);
+  };
+  set('meta[data-meta="description"]', description);
+  set('meta[data-meta="og:title"]', title);
+  set('meta[data-meta="og:description"]', description);
+  set('meta[data-meta="twitter:title"]', title);
+  set('meta[data-meta="twitter:description"]', description);
+
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  const language = document.documentElement.lang;
+  if (ogLocale && language) ogLocale.setAttribute("content", language.replace("-", "_"));
 }
 
 /**
